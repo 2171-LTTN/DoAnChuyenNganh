@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Tạo Admin Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Tạo Admin Account</h2>
+                    
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-success">
+                            @ViewBag.Message
+                        </div>
+                    }
+                    
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    @if (ViewBag.PasswordHash != null)
+                    {
+                        <div class="alert alert-info">
+                            <strong>Password Hash:</strong> @ViewBag.PasswordHash
+                        </div>
+                    }
+
+                    <p>Email: <strong>NhanLe21@qntbus.com</strong></p>
+                    <p>Password: <strong>Nhan123</strong></p>
+
+                    <form asp-action="CreateAdmin" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary">Tạo Admin Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

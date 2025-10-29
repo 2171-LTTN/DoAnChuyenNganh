@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Dashboard Quản Trị";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var stats = ViewBag.Stats as dynamic;
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Dashboard Quản Trị</h2>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Khách Hàng</h5>
+                    <h2 class="card-text">@stats?.TotalUsers</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Đặt Vé</h5>
+                    <h2 class="card-text">@stats?.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Chuyến</h5>
+                    <h2 class="card-text">@stats?.TotalTrips</h2>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Xe</h5>
+                    <h2 class="card-text">@stats?.TotalBuses</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng Doanh Thu</h5>
+                    <h3 class="text-success">@(stats?.TotalRevenue?.ToString("N0") ?? "0") VNĐ</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-action="Customers">Khách Hàng</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="Buses">Xe</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="BusTypes">Loại Xe</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="Routes">Tuyến</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="Trips">Chuyến</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="Bookings">Đặt Vé</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+

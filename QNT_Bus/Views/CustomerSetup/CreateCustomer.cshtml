@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Tạo Tài Khoản Khách Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Tạo Tài Khoản Khách Hàng</h2>
+                    
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-success">
+                            @ViewBag.Message
+                        </div>
+                    }
+                    
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <p>Email: <strong>customer@example.com</strong></p>
+                    <p>Password: <strong>Customer123</strong></p>
+                    <p>Họ Tên: <strong>Nguyễn Văn A</strong></p>
+                    <p>Số Điện Thoại: <strong>0123456789</strong></p>
+
+                    <form asp-action="CreateCustomer" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary">Tạo Tài Khoản Khách Hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

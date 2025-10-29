@@ -1,0 +1,57 @@
+@model IEnumerable<QNT_Bus.Models.Route>
+
+@{
+    ViewData["Title"] = "Đặt Vé";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Đặt Vé Xe Khách</h2>
+    
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Chọn Tuyến</h5>
+            <p class="text-muted">Vui lòng chọn tuyến bạn muốn đi</p>
+            
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã Tuyến</th>
+                                <th>Tên Tuyến</th>
+                                <th>Điểm Đi</th>
+                                <th>Điểm Đến</th>
+                                <th>Giá Cơ Bản</th>
+                                <th>Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var route in Model)
+                            {
+                                <tr>
+                                    <td>@route.RouteCode</td>
+                                    <td>@route.RouteName</td>
+                                    <td>@(route.OriginStation?.StationName ?? "N/A")</td>
+                                    <td>@(route.DestinationStation?.StationName ?? "N/A")</td>
+                                    <td>@route.BasePrice.ToString("N0") VNĐ</td>
+                                    <td>
+                                        <a asp-action="SearchTrips" asp-route-routeId="@route.RouteId" class="btn btn-primary btn-sm">Chọn</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <p>Chưa có tuyến xe nào. Vui lòng liên hệ quản trị viên.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

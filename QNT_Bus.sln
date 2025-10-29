@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QNT_Bus", "QNT_Bus\QNT_Bus.csproj", "{0C059F17-48EC-4269-ABC7-C024D2642CCA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0C059F17-48EC-4269-ABC7-C024D2642CCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C059F17-48EC-4269-ABC7-C024D2642CCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C059F17-48EC-4269-ABC7-C024D2642CCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C059F17-48EC-4269-ABC7-C024D2642CCA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {270D4ECB-1FB9-480F-B47C-49D0E57B749B}
+	EndGlobalSection
+EndGlobal
